@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas X-ray · AI for Chest X-Ray Analysis</title>
+    <meta name="description" content="AI‑powered chest X‑ray analysis for radiologists. Detect 30+ pathologies with 98% accuracy in seconds. Seamless integration with PACS.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            padding: 24px 0;
+            background: white;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f2b4b;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: #2d7ee9;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 64px 0 40px;
+            background: linear-gradient(145deg, #ffffff 0%, #f5f9ff 100%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #0a1e3c;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #2d7ee9;
+            background: linear-gradient(145deg, #2d7ee9, #1a5bbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #2d7ee9;
+            color: white;
+            font-weight: 600;
+            padding: 14px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 16px;
+            box-shadow: 0 10px 20px -5px rgba(45, 126, 233, 0.3);
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background-color: #1a5bbf;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(45, 126, 233, 0.4);
+        }
+
+        .hero-image {
+            background: #e6edf8;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            color: #2d7ee9;
+            font-weight: 500;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d9e5f5;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.05);
+        }
+
+        .hero-image svg {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #0a1e3c;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #f8fafd;
+            padding: 32px 24px;
+            border-radius: 24px;
+            border: 1px solid #eef2f6;
+            transition: 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: #cbd9f0;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.05);
+        }
+
+        .feature-icon {
+            background: #e1ebfa;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: #2d7ee9;
+        }
+
+        .feature-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #0f2b4b;
+        }
+
+        .feature-card p {
+            color: #475569;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 80px 0;
+            background: #f5f9ff;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #2d7ee9;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .step h4 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #0a1e3c;
+        }
+
+        .step p {
+            color: #475569;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f8fafd;
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid #eef2f6;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            font-style: italic;
+            color: #334155;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: #cbd9f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2d7ee9;
+            font-weight: 600;
+        }
+
+        .author-info h5 {
+            font-size: 16px;
+            color: #0f2b4b;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* CTA form */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(145deg, #0a1e3c, #123256);
+            color: white;
+        }
+
+        .cta-box {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-box p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 40px;
+            border: none;
+            font-size: 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2d7ee9;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .cta-box button {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 40px;
+            background: #2d7ee9;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .cta-box button:hover {
+            background: #1a5bbf;
+        }
+
+        .footer {
+            padding: 32px 0;
+            background: #0a1e3c;
+            color: #94a3b8;
+            text-align: center;
+            border-top: 1px solid #1e3a5f;
+        }
+
+        .footer a {
+            color: #b9d1f0;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .features-grid, .steps-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        /* Utility */
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">Atlas <span>X‑ray</span></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <h1>AI that reads chest X‑rays <span>with 98% accuracy</span></h1>
+                <p>Detect 30+ pathologies in seconds. Seamlessly integrate with your PACS and empower your radiology workflow.</p>
+                <a href="#request-demo" class="cta-btn">Request demo</a>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder for X‑ray image / product visual -->
+                <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="260" height="160" rx="24" fill="#D9E5F5" stroke="#2D7EE9" stroke-width="2" stroke-dasharray="6 6"/>
+                    <circle cx="100" cy="100" r="40" stroke="#2D7EE9" stroke-width="3" fill="none"/>
+                    <circle cx="200" cy="100" r="30" stroke="#2D7EE9" stroke-width="3" fill="none"/>
+                    <path d="M60 140 L140 140" stroke="#2D7EE9" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M180 140 L240 140" stroke="#2D7EE9" stroke-width="3" stroke-linecap="round"/>
+                    <text x="120" y="180" fill="#2D7EE9" font-size="12" font-family="Inter">AI overlay · real time</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why radiologists choose Atlas</h2>
+            <p class="section-subtitle">Built to reduce workload and increase diagnostic confidence.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3>Lightning fast</h3>
+                    <p>Analysis in under 3 seconds — no delays in your reading workflow.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3>98% accuracy</h3>
+                    <p>Trained on millions of studies, validated in clinical settings across the US.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                        </svg>
+                    </div>
+                    <h3>Seamless integration</h3>
+                    <p>Works with any PACS, DICOM viewer, or HL7 via FHIR APIs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How it works</h2>
+            <p class="section-subtitle">Three simple steps to start augmenting your reading.</p>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Connect</h4>
+                    <p>Point Atlas to your DICOM node or upload via web interface.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Analyze</h4>
+                    <p>AI processes the study and highlights findings in seconds.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Report</h4>
+                    <p>Structured report with probability scores, ready for sign-off.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Trusted by leading institutions</h2>
+            <p class="section-subtitle">Real feedback from radiologists who use Atlas daily.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">“Atlas cut my chest X‑ray reporting time by 30% while catching subtle nodules I might have missed. It’s like a second pair of eyes.”</div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <h5>Dr. James Davis</h5>
+                            <p>Radiologist, Massachusetts General Hospital</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">“Integration with our existing PACS was painless. The 98% accuracy gives us confidence in triaging studies.”</div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LW</div>
+                        <div class="author-info">
+                            <h5>Dr. Lisa Wang</h5>
+                            <p>Chief of Radiology, Stanford Health Care</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="request-demo">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Experience Atlas X‑ray</h2>
+                <p>Get a personalized demo for your practice. See why leading US hospitals are switching to AI‑augmented reading.</p>
+                <form action="https://formspree.io/f/your-endpoint" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Full name*" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Work email*" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="institution" placeholder="Institution / hospital (optional)">
+                    </div>
+                    <button type="submit">Request demo</button>
+                    <p style="font-size: 12px; margin-top: 20px; opacity: 0.7;">We respect your privacy. Unsubscribe anytime.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Atlas X‑ray. All rights reserved. · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="mailto:contact@atlas-xray.com">contact@atlas-xray.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for demo button
+        document.querySelector('.cta-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#request-demo').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
